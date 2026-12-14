@@ -38,7 +38,7 @@
       <nav class="nav" aria-label="Primary">
         <a href="#how">How it works</a>
         <a href="#demo">Demo</a>
-        <a href="#install-linux">Linux</a>
+        <a href="#install-linux">Install</a>
         <a href="#models">Engine</a>
         <a href="#changelog">Changelog</a>
       </nav>
@@ -52,7 +52,7 @@
           <nav class="mobile-nav" aria-label="Menu">
             <a href="#how">How it works</a>
             <a href="#demo">Demo</a>
-            <a href="#install-linux">Install on Linux</a>
+            <a href="#install-linux">Install</a>
             <a href="#models">Models &amp; engine</a>
             <a href="#faq">Questions</a>
             <a href="#changelog">Changelog</a>
@@ -69,15 +69,14 @@
     <section class="hero" aria-labelledby="hero-title">
       <canvas class="fog" aria-hidden="true"></canvas>
       <div class="page">
-        <h1 id="hero-title" data-text="Offline voice for Linux.&#10;Speak. Approve. Done.">Offline voice for Linux.
-Speak. Approve. Done.</h1>
+        <h1 id="hero-title" data-text="Offline voice for Linux.">Offline voice for Linux.</h1>
         <p class="hero__sub">Local streaming dictation from a 75 MB CPU model with 35 ms finalize and zero prefix rewrites. Plus a screen-aware voice agent with one-click command approval.</p>
         <div class="hero__cmd" id="install">
-          <code class="hero__code" id="install-cmd" tabindex="0" aria-label="Install command">omarchy plugin add https://github.com/easternvikings/fogg --enable</code>
+          <code class="hero__code" id="install-cmd" tabindex="0" aria-label="Install command">git clone https://github.com/easternvikings/fogg &amp;&amp; ./fogg/install.sh --standalone</code>
           <button type="button" class="btn btn--primary" data-copy="#install-cmd" hidden><span data-copy-label aria-live="polite">Copy</span></button>
-          <a class="btn" href="#install-linux">Other Linux</a>
+          <a class="btn" href="#install-linux">Packages</a>
         </div>
-        <p class="hero__note">75 MB local CPU · 35 ms finalize · 0 GPU · 3.47% WER · Omarchy, Arch, CachyOS, EndeavourOS &amp; NixOS</p>
+        <p class="hero__note">75 MB local CPU · 35 ms finalize · 0 GPU · 3.47% WER · Wayland + PipeWire · Arch, NixOS, Fedora, Ubuntu &amp; more</p>
       </div>
     </section>
 
@@ -99,7 +98,7 @@ Speak. Approve. Done.</h1>
           <li>
             <h3>Fast-paths</h3>
             <p class="cols__spec">&lt;1 ms · 0 LLM tokens</p>
-            <p>Plain commands skip the model completely. Open folders, launch apps, focus Hyprland windows, adjust volume or Do Not Disturb, and switch themes in under a millisecond.</p>
+            <p>Plain commands skip the model completely. Open folders, launch apps, focus windows, adjust volume or Do Not Disturb, and run desktop actions in under a millisecond.</p>
           </li>
           <li>
             <h3>Approve</h3>
@@ -108,9 +107,9 @@ Speak. Approve. Done.</h1>
           </li>
         </ol>
         <div class="section__more">
-          <p><strong>Hotkeys are optional.</strong> Trigger dictation and voice commands from the Omarchy bar, the standalone tray, Hyprland keybindings (Lua or <code>hyprland.conf</code>), or the CLI.</p>
+          <p><strong>Hotkeys are optional.</strong> Trigger dictation and voice commands from the system tray, any Wayland compositor keybinding, or the CLI.</p>
           <div class="row row--center">
-            <a class="btn" href="#install-linux">Linux install guide</a>
+            <a class="btn" href="#install-linux">Install guide</a>
             <a class="btn" href="https://github.com/easternvikings/fogg" rel="noopener">Source on GitHub</a>
           </div>
         </div>
@@ -129,7 +128,7 @@ Speak. Approve. Done.</h1>
             <figcaption>Local fast paths recorded live: <kbd>Right Alt</kbd> + &ldquo;open Videos&rdquo;, &ldquo;set theme to Tokyo Night&rdquo; resolved in 0.01–0.16 ms, 0 LLM tokens.</figcaption>
           </figure>
           <figure id="panel-ui" role="tabpanel" aria-labelledby="tab-ui">
-            <img src="/assets/fogg-preview.png" width="1600" height="900" loading="lazy" decoding="async" alt="Fogg on an Omarchy Linux desktop: Left Alt dictates into an editor while the overlay shows Dictating, Offline; the bar widget offers Dictate and Speak.">
+            <img src="/assets/fogg-preview.png" width="1600" height="900" loading="lazy" decoding="async" alt="Fogg on a Linux desktop: Left Alt dictates into an editor while the overlay shows Dictating, Offline; the top bar offers Dictate and Speak.">
             <figcaption>Dictating offline: <kbd>Left Alt</kbd> streams speech into the focused editor. No network, no GPU, zero prefix rewrites.</figcaption>
           </figure>
         </div>
@@ -138,7 +137,7 @@ Speak. Approve. Done.</h1>
 
       <section class="section" id="install-linux" aria-labelledby="linux-title">
         <h2 id="linux-title">Install on Linux</h2>
-        <p class="section__sub">Native shell plugin on Omarchy, one-command <code>pacman</code> package for Arch, CachyOS and EndeavourOS, and a native Nix flake for NixOS — all tested end-to-end on live Hyprland 0.57 + PipeWire setups.</p>
+        <p class="section__sub">Install from source on any Wayland + PipeWire distribution, or use the prebuilt <code>pacman</code> package for Arch-based distros and the native Nix flake for NixOS.</p>
         <table class="table">
           <thead>
             <tr>
@@ -148,31 +147,31 @@ Speak. Approve. Done.</h1>
           </thead>
           <tbody>
             <tr>
-              <th scope="row">Omarchy <span class="table__note">Native bar &amp; orb</span></th>
+              <th scope="row">Any Wayland Linux <span class="table__note">Fedora · Ubuntu · Debian · Sway · River · Niri</span></th>
               <td>
-                <strong><code>omarchy plugin add https://github.com/easternvikings/fogg --enable</code></strong>
-                <span class="table__note">Mounts the bar widget and theme-matched orb directly inside <code>omarchy-shell</code> with zero <code>sudo</code> and no extra packages. Run <code>~/.config/omarchy/plugins/easternvikings.fogg/install.sh</code> for global <kbd>Left Alt</kbd> / <kbd>Right Alt</kbd> bindings (<code>~/.config/hypr/bindings.lua</code>) and <code>fogg</code> on <code>PATH</code>.</span>
+                <strong><code>git clone https://github.com/easternvikings/fogg &amp;&amp; ./fogg/install.sh --standalone</code></strong>
+                <span class="table__note">Requires <code>python3</code>, <code>uv</code>, <code>wtype</code>, <code>wl-clipboard</code> and PipeWire. Bind press/release keys to <code>fogg dictate down</code> / <code>up</code> and <code>fogg down</code> / <code>up</code> (or single-key <code>toggle</code>) in your compositor; on GNOME Wayland without virtual-keyboard support, run <code>fogg dictate output clipboard</code>.</span>
               </td>
             </tr>
             <tr>
-              <th scope="row">Arch Linux <span class="table__note">Standalone Hyprland · pacman</span></th>
+              <th scope="row">Arch Linux <span class="table__note">pacman · standalone</span></th>
               <td>
                 <strong><code>curl -fL https://github.com/easternvikings/fogg/releases/latest/download/fogg-any.pkg.tar.zst -o /tmp/fogg.pkg.tar.zst &amp;&amp; sudo pacman -U /tmp/fogg.pkg.tar.zst &amp;&amp; fogg init</code></strong>
-                <span class="table__note">Pulls all core official-repo deps (<code>python</code>, <code>uv</code>, <code>wtype</code>, <code>wl-clipboard</code>, PipeWire, <code>grim</code>, <code>playerctl</code>), wires <code>fogg.lua</code> (Hyprland 0.57+) or <code>fogg.conf</code>, and removes cleanly with <code>sudo pacman -Rns fogg</code>. Optional: <code>quickshell</code> (AUR) for the floating orb and <code>gtk4 libadwaita python-gobject</code> for Settings UI.</span>
+                <span class="table__note">Pulls all core official-repo deps (<code>python</code>, <code>uv</code>, <code>wtype</code>, <code>wl-clipboard</code>, PipeWire, <code>grim</code>, <code>playerctl</code>), wires compositor bindings (including <code>fogg.lua</code> / <code>fogg.conf</code> on Hyprland), and removes cleanly with <code>sudo pacman -Rns fogg</code>. Optional: <code>quickshell</code> (AUR) for the floating overlay and <code>gtk4 libadwaita python-gobject</code> for Settings UI.</span>
               </td>
             </tr>
             <tr>
-              <th scope="row">CachyOS <span class="table__note">Hyprland · pacman &amp; CachyOS repos</span></th>
+              <th scope="row">CachyOS <span class="table__note">pacman &amp; CachyOS repos</span></th>
               <td>
                 <strong><code>curl -fL https://github.com/easternvikings/fogg/releases/latest/download/fogg-any.pkg.tar.zst -o /tmp/fogg.pkg.tar.zst &amp;&amp; sudo pacman -U /tmp/fogg.pkg.tar.zst &amp;&amp; fogg init</code></strong>
-                <span class="table__note">Add the floating orb straight from CachyOS repos with <code>paru -S quickshell</code>. Auto-detects <code>cachyos-hyprland-settings</code> tools (<code>swaylock</code>, <code>makoctl</code>/<code>swaync</code>, <code>wpctl</code>) and sets up <code>fogg-overlay</code> + <code>fogg-tray</code> user services cleanly.</span>
+                <span class="table__note">Add the floating overlay straight from CachyOS repos with <code>paru -S quickshell</code>. Auto-detects <code>swaylock</code>, <code>makoctl</code>/<code>swaync</code>, and <code>wpctl</code>, and sets up <code>fogg-overlay</code> + <code>fogg-tray</code> user services cleanly.</span>
               </td>
             </tr>
             <tr>
-              <th scope="row">EndeavourOS <span class="table__note">Hyprland · pacman &amp; yay</span></th>
+              <th scope="row">EndeavourOS <span class="table__note">pacman &amp; yay</span></th>
               <td>
                 <strong><code>curl -fL https://github.com/easternvikings/fogg/releases/latest/download/fogg-any.pkg.tar.zst -o /tmp/fogg.pkg.tar.zst &amp;&amp; sudo pacman -U /tmp/fogg.pkg.tar.zst &amp;&amp; fogg init</code></strong>
-                <span class="table__note">Installs all core deps via <code>pacman</code>, auto-provisions the 75 MB Kroko Transducer STT in user space, and adds fenced Hyprland bindings (<code>fogg keys install|remove</code>). Optional floating orb: <code>yay -S quickshell</code>. Clean uninstall via <code>sudo pacman -Rns fogg</code>.</span>
+                <span class="table__note">Installs all core deps via <code>pacman</code>, auto-provisions the 75 MB Kroko Transducer STT in user space, and manages bindings via <code>fogg keys install|remove</code>. Optional floating overlay: <code>yay -S quickshell</code>. Clean uninstall via <code>sudo pacman -Rns fogg</code>.</span>
               </td>
             </tr>
             <tr>
@@ -183,15 +182,15 @@ Speak. Approve. Done.</h1>
               </td>
             </tr>
             <tr>
-              <th scope="row">Other Wayland Linux <span class="table__note">Sway · River · Niri · Fedora / Ubuntu</span></th>
+              <th scope="row">Omarchy <span class="table__note">Optional shell plugin</span></th>
               <td>
-                <strong><code>fogg dictate down</code> / <code>up</code> &nbsp;&middot;&nbsp; <code>fogg down</code> / <code>up</code></strong>
-                <span class="table__note">Install <code>python3</code>, <code>uv</code>, <code>wtype</code>, <code>wl-clipboard</code> and PipeWire, then clone <code>easternvikings/fogg</code> and run <code>./install.sh --standalone</code>. Bind press/release keys (or <code>fogg dictate toggle</code> / <code>fogg toggle</code>) in your compositor; on GNOME Wayland without virtual-keyboard support, run <code>fogg dictate output clipboard</code>.</span>
+                <strong><code>omarchy plugin add https://github.com/easternvikings/fogg --enable</code></strong>
+                <span class="table__note">Optional native bar widget and theme-matched overlay inside <code>omarchy-shell</code> with zero <code>sudo</code>. Run <code>~/.config/omarchy/plugins/easternvikings.fogg/install.sh</code> for global <kbd>Left Alt</kbd> / <kbd>Right Alt</kbd> bindings and <code>fogg</code> on <code>PATH</code>.</span>
               </td>
             </tr>
           </tbody>
         </table>
-        <p class="section__foot">Verify any setup with <code>fogg check</code> and manage Hyprland bindings with <code>fogg keys install|remove|snippet</code>. Running headless without GTK4? <code>fogg config</code> and <code>fogg setup --cli</code> work in any terminal. <a href="https://github.com/easternvikings/fogg#external-dependencies" rel="noopener">Full dependency list on GitHub</a>.</p>
+        <p class="section__foot">Verify any setup with <code>fogg check</code> (and manage Hyprland bindings with <code>fogg keys install|remove|snippet</code>). Running headless without GTK4? <code>fogg config</code> and <code>fogg setup --cli</code> work in any terminal. <a href="https://github.com/easternvikings/fogg#readme" rel="noopener">Full docs on GitHub</a>.</p>
       </section>
 
       <section class="section" id="models" aria-labelledby="models-title">
@@ -216,7 +215,7 @@ Speak. Approve. Done.</h1>
               <th scope="row">Coding CLIs</th>
               <td>
                 <strong>Claude Code, Codex, OpenCode, Antigravity</strong>
-                <span class="table__note">Drives the signed-in CLI already on your machine. Switch anytime with <code>fogg model use</code>, the bar widget, or by voice.</span>
+                <span class="table__note">Drives the signed-in CLI already on your machine. Switch anytime with <code>fogg model use</code>, the tray menu, or by voice.</span>
               </td>
             </tr>
             <tr>
@@ -266,7 +265,7 @@ Speak. Approve. Done.</h1>
         <div class="faq">
           <details open>
             <summary>Which Linux distributions and compositors work?<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-            <div><p>Fogg ships as a native shell plugin for Omarchy, a one-command <code>pacman</code> package tested end-to-end on Arch Linux, CachyOS and EndeavourOS, and a native Nix flake with NixOS &amp; Home Manager modules for NixOS. Live typing streams via <code>zwp_virtual_keyboard_v1</code> / <code>wtype</code> on Hyprland, Sway, River and Niri; on compositors without virtual-keyboard support such as GNOME Wayland, switch output mode with <code>fogg dictate output clipboard</code>.</p></div>
+            <div><p>Fogg runs on any Wayland + PipeWire Linux distribution via <code>./install.sh --standalone</code>, with a one-command <code>pacman</code> package for Arch Linux, CachyOS and EndeavourOS, a native Nix flake with NixOS &amp; Home Manager modules, and an optional Omarchy shell plugin. Live typing streams via <code>zwp_virtual_keyboard_v1</code> / <code>wtype</code> on Hyprland, Sway, River and Niri; on compositors without virtual-keyboard support such as GNOME Wayland, switch output mode with <code>fogg dictate output clipboard</code>.</p></div>
           </details>
           <details>
             <summary>Does dictation work over SSH, in tmux and in Neovim?<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
@@ -277,8 +276,8 @@ Speak. Approve. Done.</h1>
             <div><p>No. The default 75 MB Kroko Transducer runs on any CPU in about 212 MB of RAM. On Arch-family and other distros, <code>uv</code> installs its user-space runtime into <code>~/.local/share/fogg/</code> without <code>sudo</code>; on NixOS, the flake wires native Nix <code>sherpa-onnx</code> directly with zero <code>uv</code> wheels needed. Optional GPU Whisper and Kokoro TTS backends unload automatically when idle.</p></div>
           </details>
           <details>
-            <summary>How do I bind hotkeys outside Omarchy?<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-            <div><p>On standalone Hyprland, <code>fogg init</code> or <code>fogg keys install</code> writes <code>~/.config/hypr/fogg.lua</code> (with <code>require("fogg")</code> on Hyprland 0.57+) or <code>~/.config/hypr/fogg.conf</code> (with <code>source = ...</code> on legacy Hyprlang), and Home Manager handles both automatically via <code>services.fogg.hyprland.enable = true</code>. On Sway, River or Niri, bind press/release keys to <code>fogg dictate down</code> / <code>up</code> and <code>fogg down</code> / <code>up</code> (or single-key <code>toggle</code>).</p></div>
+            <summary>How do I bind global hotkeys?<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div><p>On Sway, River or Niri, bind press and release keys to <code>fogg dictate down</code> / <code>up</code> and <code>fogg down</code> / <code>up</code> (or single-key <code>fogg dictate toggle</code> and <code>fogg toggle</code>). On Hyprland, <code>fogg init</code> or <code>fogg keys install</code> writes <code>~/.config/hypr/fogg.lua</code> (Hyprland 0.57+) or <code>~/.config/hypr/fogg.conf</code> automatically, and NixOS Home Manager handles both via <code>services.fogg.hyprland.enable = true</code>.</p></div>
           </details>
           <details>
             <summary>What leaves my machine?<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
@@ -295,7 +294,7 @@ Speak. Approve. Done.</h1>
           <article>
             <h3><a href="https://easternvikings.tech/fogg/posts/fogg-v1-2-9/" rel="noopener">Fogg v1.2.9: Three Overlay Styles, Click-Through HUD, 1-Click Updates &amp; Native Desktop Fast-Paths</a></h3>
             <p><time datetime="2026-12-13">Dec 13, 2026</time> &middot; Release &middot; v1.2.9 &middot; 4 min read</p>
-            <p>Three GPU-shaded overlay styles with zero-LLM voice switching, a click-through Wayland HUD overlay (fogg hud), 1-click Omarchy update toasts and bar cards, native Omarchy desktop and folder fast-paths, and stricter action-consent and config-file hardening.</p>
+            <p>Three GPU-shaded overlay styles with zero-LLM voice switching, a click-through Wayland HUD overlay (fogg hud), 1-click update notifications, native desktop and folder fast-paths, and stricter action-consent and config-file hardening.</p>
           </article>
           <article>
             <h3><a href="https://easternvikings.tech/fogg/posts/fogg-v1-1-0/" rel="noopener">Fogg v1.1.0: Streaming Transducer STT, Live Cursor Dictation, Makase &amp; Faster Routing</a></h3>
@@ -332,7 +331,7 @@ Speak. Approve. Done.</h1>
         <ul>
           <li><a href="#how">How it works</a></li>
           <li><a href="#demo">Demo</a></li>
-          <li><a href="#install-linux">Install on Linux</a></li>
+          <li><a href="#install-linux">Install</a></li>
           <li><a href="#models">Models &amp; engine</a></li>
           <li><a href="#faq">Questions</a></li>
         </ul>
